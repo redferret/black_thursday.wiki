@@ -1,4 +1,6 @@
 ### MockData class
+
+## Merchant and Item Mocks
 ```rb
 require './data/mock_data'
 require 'rspec'
@@ -74,4 +76,51 @@ describe TestClass do
     expect(item_mock.description).to eq 'Item Description'
   end
 end
+```
+
+## Invoice Mocks
+```rb
+# Get 10 invoices as hashes
+invoice_hashes = MockData.invoices_as_hash
+
+# Get a selected number of hashes
+invoice_hashes = MockData.invoices_as_hash(number_of_mocks: 30)
+
+# Get non-random status, all these hashes will have 'pending' as a status
+invoice_hashes = MockData.invoices_as_hash(custom_status: 'pending')
+
+# Get non-random dates all time stamps will still differ by 1 month
+invoice_hashes = MockData.invoices_as_hash(random_dates: false)
+
+# Control the ids with the follow if randomness needs to be removed
+
+# All merchant_ids will equal 1
+invoice_hashes = MockData.invoices_as_hash(merchant_id_range: (1..1))
+
+# Control the ids with the follow if randomness needs to be removed
+# merchant_ids will equal any number between 1 and 10
+invoice_hashes = MockData.invoices_as_hash(merchant_id_range: (1..10))
+
+# All customer_ids will equal 1
+invoice_hashes = MockData.invoices_as_hash(customer_id_range: (1..1))
+
+# All customer_ids AND merchant_ids will equal 1
+invoice_hashes = MockData.invoices_as_hash(merchant_id_range: (1..1))
+invoice_hashes = MockData.invoices_as_hash(customer_id_range: (1..1))
+
+class TestClass
+  # Dummy class
+end
+
+RSpec.describe TestClass do
+  it 'allows us to mock invoices' do
+    # get 10 invoices as hashes
+    invoice_hashes = MockData.invoices_as_hash
+    invoice_mocks = MockData.invoices_as_mocks(invoice_hashes) {self}
+    
+    invoice_mock = invoice_mocks.first
+    expect(invoice_mock.id).to eq 1
+  end
+end
+
 ```
