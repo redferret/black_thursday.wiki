@@ -56,8 +56,8 @@ end
 
 describe TestClass do
   it 'allows us to mock stuff' do
-    items_data = MockData.items_as_hash
-    item_mocks = MockData.items_as_mocks(items_data) { self }
+    items_data = MockData.items_as_hash # Configure raw data with this method
+    item_mocks = MockData.items_as_mocks(items_data) { self } # Generate actual mocks
     item_mock = item_mocks.first
     expect(item_mock.name).to eq 'Item 0'
     expect(item_mock.description).to eq 'Item Description'
