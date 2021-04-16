@@ -56,7 +56,7 @@ end
 # Modify how the dates are generated for updated_at and created_at with no difference
 mock_merchants = MockData.merchants_as_hashes {|date| date}
 # OR can be done like this, just less clean looking
-mock_merchants = MockData.merchants_as_hashes do |data|
+mock_merchants = MockData.merchants_as_hashes do |date|
   date
 end
 
