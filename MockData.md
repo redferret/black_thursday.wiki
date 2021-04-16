@@ -128,3 +128,18 @@ RSpec.describe TestClassB do
   end
 end
 ```
+
+## Invoice Item mocks
+
+```rb
+# Optional named parameters for customizing data:
+# number_of_hashes: - Default is 10
+# random_dates: - Default is true
+# quantity: - All invoice item quantities will be set to this value
+# invoice_id_range: - Default is within (1..10)
+# item_id_range: - Default is within (1..10)
+# unit_price: - All invoice item unit prices will be set to this value
+
+invoice_items_as_hashes = MockData.invoice_items_as_hashes
+
+```
