@@ -54,7 +54,7 @@ mock_merchants = MockData.merchants_as_hashes(created_at: Proc.new do |date|
   date
 end)
 
-# ... With no difference or randomness (Proc methods can be passed like this as well ;) )
+# ... With no difference or randomness (Proc methods can be passed like this as well 😉 )
 mock_merchants = MockData.merchants_as_hashes(random_dates: false, Proc.new {|date| date})
 
 class TestClassA
