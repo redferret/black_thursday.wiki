@@ -39,26 +39,23 @@ puts "first item merchant_id of 20: #{mock_items.first[:merchant_id]}"
 puts "fifth item merchant_id of 20: #{mock_items[5][:merchant_id]}"
 puts "last item merchant_id of 20: #{mock_items.last[:merchant_id]}"
 
-# All mocked data can be returned without random dates but will still differ by 1 year
-mock_merchants = MockData.merchants_as_hashes(random_dates: false)
-puts "\nfirst merchant created_at: #{mock_merchants.first[:created_at]}"
-puts "first merchant updated_at: #{mock_merchants.first[:updated_at]}"
-puts "\nlast merchant created_at: #{mock_merchants.last[:created_at]}"
-puts "last merchant updated_at: #{mock_merchants.last[:updated_at]}"
-
 # Modify how the dates are generated for updated_at and created_at
-# Each mocked data item will follow this pattern of differing by 1 month
-mock_merchants = MockData.merchants_as_hashes do |date|
-  # The time difference between created_at and updated_at for all data points
-  date.prev_month
-end
+# Each mocked data item will follow this pattern where the created_at
+# date will differ by 1 month from updated_at
+custom_created_at = Proc.new { |date| date.prev_month }
+mock_merchants = MockData.merchants_as_hashes(created_at: custom_created_at)
 
 # Modify how the dates are generated for updated_at and created_at with no difference
-mock_merchants = MockData.merchants_as_hashes {|date| date}
+custom_created_at = Proc.new { |date| date }
+mock_merchants = MockData.merchants_as_hashes(created_at: custom_created_at)
+
 # OR can be done like this, just less clean looking
-mock_merchants = MockData.merchants_as_hashes do |date|
+mock_merchants = MockData.merchants_as_hashes(created_at: Proc.new do |date|
   date
-end
+end)
+
+# ... With no difference or randomness
+mock_merchants = MockData.merchants_as_hashes(random_dates: false, Proc.new {|date| date})
 
 # ... With no difference or randomness
 mock_merchants = MockData.merchants_as_hashes(random_dates: false) {|date| date}
