@@ -150,3 +150,21 @@ RSpec.describe TestClassC do
   end
 end
 ```
+
+## Make your own mock(s)
+```rb
+class TestClassD
+  # Dummy class
+end
+
+RSpec.describe TestClassD do
+  it 'allows us to mock invoice items' do
+    # get 10 invoice item mocks
+    data_hashes = [{id: 10, name: 'Dustin'}]
+    mock = MockData.mock_generator(self, 'MyMockClassName', data_hashes)
+
+    invoice_item_mock = invoice_item_mocks.first
+    expect(mock.name).to eq 'Dustin'
+  end
+end
+```
