@@ -124,7 +124,7 @@ RSpec.describe TestClassB do
     invoice_mocks = MockData.invoices_as_mocks(self)
 
     invoice_mock = invoice_mocks.first
-    expect(invoice_mock.id).to eq 1
+    expect(invoice_mock.id).to eq 0
   end
 end
 ```
@@ -142,4 +142,17 @@ end
 
 invoice_items_as_hashes = MockData.invoice_items_as_hashes
 
+class TestClassC
+  # Dummy class
+end
+
+RSpec.describe TestClassC do
+  it 'allows us to mock invoice items' do
+    # get 10 invoice item mocks
+    invoice_item_mocks = MockData.invoice_items_as_mocks(self)
+
+    invoice_item_mock = invoice_item_mocks.first
+    expect(invoice_item_mock.id).to eq 0
+  end
+end
 ```
