@@ -70,14 +70,14 @@ end
 describe TestClassA do
   it 'allows us to mock stuff' do
     # Default behavior of generating 10 mocks
-    item_mocks = MockData.items_as_mocks { self } # Generate actual mocks
+    item_mocks = MockData.items_as_mocks(self) # Generate actual mocks
     item_mock = item_mocks.first
     expect(item_mock.name).to eq 'Item 0'
     expect(item_mock.description).to eq 'Item Description'
   end
   it 'allows us to mock stuff' do
     items_data = MockData.items_as_hashes # Configure raw data with this method
-    item_mocks = MockData.items_as_mocks(items_data) { self } # Generate actual mocks
+    item_mocks = MockData.items_as_mocks(self, items_data) # Generate actual mocks
     item_mock = item_mocks.first
     expect(item_mock.name).to eq 'Item 0'
     expect(item_mock.description).to eq 'Item Description'
@@ -121,7 +121,7 @@ end
 RSpec.describe TestClassB do
   it 'allows us to mock invoices' do
     # get 10 invoice mocks
-    invoice_mocks = MockData.invoices_as_mocks {self}
+    invoice_mocks = MockData.invoices_as_mocks(self)
 
     invoice_mock = invoice_mocks.first
     expect(invoice_mock.id).to eq 1
