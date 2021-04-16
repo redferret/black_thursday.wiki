@@ -6,33 +6,33 @@ require './data/mock_data'
 require 'rspec'
 
 # Get 10 items with 2 unique merchant ids by default
-mock_items = MockData.items_as_hash
+mock_items = MockData.items_as_hashes
 
 puts "\ndefault length: #{mock_items.length}"
 puts "first item: #{mock_items.first}"
 
 # Get 10 merchants by default
-mock_merchants = MockData.merchants_as_hash
+mock_merchants = MockData.merchants_as_hashes
 
 puts "\ndefault length: #{mock_merchants.length}"
 puts "first merchant: #{mock_merchants.first}"
 
 # Specify how many mocks you want
-mock_items = MockData.items_as_hash(number_of_mocks: 2)
+mock_items = MockData.items_as_hashes(number_of_hashes: 2)
 
 puts "\nspecified length: #{mock_items.length}"
 puts "first item: #{mock_items.first}"
 puts "second item: #{mock_items[1]}"
 
 # Specify how many merchants for all generated items, 0 merchants is illegal (division by zero will happen)
-mock_items = MockData.items_as_hash(number_of_mocks: 20, number_of_merchants: 1)
+mock_items = MockData.items_as_hashes(number_of_hashes: 20, number_of_merchants: 1)
 
 puts "\nItems with only 1 merchant"
 puts "first item merchant_id of 20: #{mock_items.first[:merchant_id]}"
 puts "last item merchant_id of 20: #{mock_items.last[:merchant_id]}"
 
 # this distributes each item evenly across each of the 4 merchants
-mock_items = MockData.items_as_hash(number_of_mocks: 20, number_of_merchants: 4)
+mock_items = MockData.items_as_hashes(number_of_hashes: 20, number_of_merchants: 4)
 
 puts "\nItems with only 4 merchants"
 puts "first item merchant_id of 20: #{mock_items.first[:merchant_id]}"
@@ -40,7 +40,7 @@ puts "fifth item merchant_id of 20: #{mock_items[5][:merchant_id]}"
 puts "last item merchant_id of 20: #{mock_items.last[:merchant_id]}"
 
 # All mocked data can be returned without random dates but will still differ by 1 year
-mock_merchants = MockData.merchants_as_hash(random_dates: false)
+mock_merchants = MockData.merchants_as_hashes(random_dates: false)
 puts "\nfirst merchant created_at: #{mock_merchants.first[:created_at]}"
 puts "first merchant updated_at: #{mock_merchants.first[:updated_at]}"
 puts "\nlast merchant created_at: #{mock_merchants.last[:created_at]}"
@@ -48,28 +48,35 @@ puts "last merchant updated_at: #{mock_merchants.last[:updated_at]}"
 
 # Modify how the dates are generated for updated_at and created_at
 # Each mocked data item will follow this pattern of differing by 1 month
-mock_merchants = MockData.merchants_as_hash do |date|
+mock_merchants = MockData.merchants_as_hashes do |date|
   # The time difference between created_at and updated_at for all data points
   date.prev_month
 end
 
 # Modify how the dates are generated for updated_at and created_at with no difference
-mock_merchants = MockData.merchants_as_hash {|date| date}
+mock_merchants = MockData.merchants_as_hashes {|date| date}
 # OR can be done like this, just less clean looking
-mock_merchants = MockData.merchants_as_hash do |data|
+mock_merchants = MockData.merchants_as_hashes do |data|
   date
 end
 
 # ... With no difference or randomness
-mock_merchants = MockData.merchants_as_hash(random_dates: false) {|date| date}
+mock_merchants = MockData.merchants_as_hashes(random_dates: false) {|date| date}
 
-class TestClass
+class TestClassA
   # Dummy class
 end
 
-describe TestClass do
+describe TestClassA do
   it 'allows us to mock stuff' do
-    items_data = MockData.items_as_hash # Configure raw data with this method
+    # Default behavior of generating 10 mocks
+    item_mocks = MockData.items_as_mocks { self } # Generate actual mocks
+    item_mock = item_mocks.first
+    expect(item_mock.name).to eq 'Item 0'
+    expect(item_mock.description).to eq 'Item Description'
+  end
+  it 'allows us to mock stuff' do
+    items_data = MockData.items_as_hashes # Configure raw data with this method
     item_mocks = MockData.items_as_mocks(items_data) { self } # Generate actual mocks
     item_mock = item_mocks.first
     expect(item_mock.name).to eq 'Item 0'
@@ -77,50 +84,47 @@ describe TestClass do
   end
 end
 ```
-
 ## Invoice Mocks
 ```rb
 # Get 10 invoices as hashes
-invoice_hashes = MockData.invoices_as_hash
+invoice_hashes = MockData.invoices_as_hashes
 
 # Get a selected number of hashes
-invoice_hashes = MockData.invoices_as_hash(number_of_mocks: 30)
+invoice_hashes = MockData.invoices_as_hashes(number_of_hashes: 30)
 
 # Get non-random status, all these hashes will have 'pending' as a status
-invoice_hashes = MockData.invoices_as_hash(custom_status: 'pending')
+invoice_hashes = MockData.invoices_as_hashes(custom_status: 'pending')
 
 # Get non-random dates all time stamps will still differ by 1 month
-invoice_hashes = MockData.invoices_as_hash(random_dates: false)
+invoice_hashes = MockData.invoices_as_hashes(random_dates: false)
 
 # Control the ids with the follow if randomness needs to be removed
 
 # All merchant_ids will equal 1
-invoice_hashes = MockData.invoices_as_hash(merchant_id_range: (1..1))
+invoice_hashes = MockData.invoices_as_hashes(merchant_id_range: (1..1))
 
 # Control the ids with the follow if randomness needs to be removed
 # merchant_ids will equal any number between 1 and 10
-invoice_hashes = MockData.invoices_as_hash(merchant_id_range: (1..10))
+invoice_hashes = MockData.invoices_as_hashes(merchant_id_range: (1..10))
 
 # All customer_ids will equal 1
-invoice_hashes = MockData.invoices_as_hash(customer_id_range: (1..1))
+invoice_hashes = MockData.invoices_as_hashes(customer_id_range: (1..1))
 
 # All customer_ids AND merchant_ids will equal 1
-invoice_hashes = MockData.invoices_as_hash(merchant_id_range: (1..1))
-invoice_hashes = MockData.invoices_as_hash(customer_id_range: (1..1))
+invoice_hashes = MockData.invoices_as_hashes(merchant_id_range: (1..1))
+invoice_hashes = MockData.invoices_as_hashes(customer_id_range: (1..1))
 
-class TestClass
+class TestClassB
   # Dummy class
 end
 
-RSpec.describe TestClass do
+RSpec.describe TestClassB do
   it 'allows us to mock invoices' do
-    # get 10 invoices as hashes
-    invoice_hashes = MockData.invoices_as_hash
-    invoice_mocks = MockData.invoices_as_mocks(invoice_hashes) {self}
-    
+    # get 10 invoice mocks
+    invoice_mocks = MockData.invoices_as_mocks {self}
+
     invoice_mock = invoice_mocks.first
     expect(invoice_mock.id).to eq 1
   end
 end
-
 ```
