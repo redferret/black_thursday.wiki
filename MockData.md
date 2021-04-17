@@ -24,15 +24,15 @@ puts "\nspecified length: #{mock_items.length}"
 puts "first item: #{mock_items.first}"
 puts "second item: #{mock_items[1]}"
 
-# Specify how many merchants for all generated items, 0 merchants is illegal (division by zero will happen)
-mock_items = MockData.items_as_hashes(number_of_hashes: 20, number_of_merchants: 1)
+# Specify the merchant id for each
+mock_items = MockData.items_as_hashes(number_of_hashes: 20, merchant_id_range: (1..1))
 
 puts "\nItems with only 1 merchant"
 puts "first item merchant_id of 20: #{mock_items.first[:merchant_id]}"
 puts "last item merchant_id of 20: #{mock_items.last[:merchant_id]}"
 
 # this distributes each item evenly across each of the 4 merchants
-mock_items = MockData.items_as_hashes(number_of_hashes: 20, number_of_merchants: 4)
+mock_items = MockData.items_as_hashes(number_of_hashes: 20, merchant_id_range: (1..1))
 
 puts "\nItems with only 4 merchants"
 puts "first item merchant_id of 20: #{mock_items.first[:merchant_id]}"
@@ -134,7 +134,8 @@ end
 # item_id_range: - Default is within (1..10)
 # unit_price: - All invoice item unit prices will be set to this value
 
-invoice_items_as_hashes = MockData.invoice_items_as_hashes
+invoice_items_as_hashes = MockData.invoice_items_as_hashes(number_of_hashes: 2)
+invoice_items_as_mocks = MockData.invoice_items_as_mocks(self, invoice_items_as_hashes)
 
 class TestClassC
   # Dummy class
