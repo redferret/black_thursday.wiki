@@ -162,7 +162,7 @@ RSpec.describe TestClassD do
   it 'allows us to mock invoice items' do
     # Make a custom mock(s) depends on how many hashes you have
     # it's highly recommended that each hash share the exact same keys as symbols
-    data_hashes = [{id: 10, name: 'Dustin'}, {id: 10, name: 'Mike'}]
+    data_hashes = [{id: 10, name: 'Dustin'}, {id: 11, name: 'Mike'}]
     mocks = MockData.mock_generator(self, 'MyMockClassName', data_hashes)
 
     mocks = mocks.first
