@@ -62,5 +62,36 @@ If you see an error that looks like this:
 
 You're missing a #to_i on the relevant instance variable. Adding that will fix MULTIPLE errors, so it's good to handle that first before you go looking for other issues. 
 
+### `undefined method 'update_credit_card_number' for nil:NilClass'
+
+If you see an error that looks like this: 
+
+<img width="930" alt="Screen Shot 2021-04-18 at 5 19 11 PM" src="https://user-images.githubusercontent.com/26797256/115165402-fad25d00-a06a-11eb-8ba7-4697910257af.png">
+
+You need to account for a nil input to your #update method. Here's the method that caused the error:
+
+```rb
+def update(id, attributes)
+    transaction = find_by_id(id)
+    transaction.update_credit_card_number(attributes[:credit_card_number])
+    transaction.update_credit_card_exp_date(attributes[:credit_card_expiration_date])
+    transaction.update_result(attributes[:result])
+    transaction.update_time
+  end
+```
+
+And here's how it was resolved:
+
+```rb
+def update(id, attributes)
+    transaction = find_by_id(id)
+    unless transaction.nil?
+      transaction.update_credit_card_number(attributes[:credit_card_number])
+      transaction.update_credit_card_exp_date(attributes[:credit_card_expiration_date])
+      transaction.update_result(attributes[:result])
+      transaction.update_time
+    end 
+  end
+```
 
 
