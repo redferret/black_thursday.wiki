@@ -1,4 +1,13 @@
-This is a quick guide to reduce duplication of effort resolving spec harness errors that appear multiple times. If you find and resolve an error that you do not see listed here, please add a quick description of the error and how you were able to resolve it. 
+This is a quick guide to reduce duplication of effort resolving spec harness errors that appear multiple times. If you find and resolve an error that you do not see listed here, please add a quick description of the error and how you were able to resolve it.
+
+## How to Use This Guide
+
+1. Look through the Quick Formatting Guide and consider reformatting instance variables to these styles and see if it resolves errors. It likely will. 
+2. Then, you can go through each spec harness error and check the Error Guide below to see if someone has already resolved this type of error.  
+
+## Reminder
+
+You may need to update your RSpec tests to fit with this format, since our tests use fake data so they don't currently always deal with the same types of input/output formatting. 
 
 ## Quick Formatting Guide
 
