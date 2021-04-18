@@ -1,0 +1,46 @@
+This is a quick guide to reduce duplication of effort resolving spec harness errors that appear multiple times. If you find and resolve an error that you do not see listed here, please add a quick description of the error and how you were able to resolve it. 
+
+## Quick Formatting Guide
+
+### IDs
+
+The spec harness wants IDs to be formatted as Integers. You'll likely need to update any ID formatting in your class file instance variables to this format: 
+
+```rb
+  def initialize(transaction_details)
+    @id = transaction_details[:id].to_i
+  end
+```
+
+### Prices
+
+The spec harness wants prices to be formatted as BigDecimal objects in DOLLARS (they will come in from the CSV in CENTS). You'll likely need to update price formatting in instance variables to this format:
+
+```rb
+    @unit_price = BigDecimal(details[:unit_price]) / 100
+```
+
+### Times
+
+The spec harness wants times to be formatted as Time objects (they will come from the CSV as Strings AND/OR Time objects). You'll likely need to add methods to your classes to deal with both inputs:
+
+```rb
+  def initialize(details)
+    @created_at = details[:created_at]
+    @updated_at = details[:updated_at]
+  end
+
+  def created_at
+    return @created_at if @created_at.instance_of?(Time)
+
+    Time.parse(@created_at)
+  end
+
+  def updated_at
+    return @updated_at if @updated_at.instance_of?(Time)
+
+    Time.parse(@updated_at)
+  end
+```
+
+
