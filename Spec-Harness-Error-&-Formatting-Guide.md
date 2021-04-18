@@ -54,7 +54,7 @@ The spec harness wants times to be formatted as Time objects (they will come fro
 
 ## Error Guide
 
-### `undefined method `id` for nil:NilClass`
+### `undefined method 'id' for nil:NilClass`
 
 If you see an error that looks like this:
 
