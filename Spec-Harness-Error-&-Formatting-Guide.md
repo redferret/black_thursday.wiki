@@ -94,4 +94,25 @@ def update(id, attributes)
   end
 ```
 
+### `Failure/Error: expect(transaction.created_at).to eq Time.parse("2012-02-26 20:56:56 UTC")`
+
+If you see an error that looks like this:
+
+<img width="1020" alt="Screen Shot 2021-04-18 at 5 28 46 PM" src="https://user-images.githubusercontent.com/26797256/115165591-be533100-a06b-11eb-9edb-226a0d6c02dc.png">
+
+You need to account for times that come in as Strings and convert them to Time objects. The spec harness also likes to send times in as Time objects, so you'll need to account for either type of input. To do that, remove the `created_at` and `updated_at` methods from your `attr_reader` and add these methods to your class:
+
+```rb
+def created_at
+    return @created_at if @created_at.instance_of?(Time)
+
+    Time.parse(@created_at)
+  end
+
+  def updated_at
+    return @updated_at if @updated_at.instance_of?(Time)
+
+    Time.parse(@updated_at)
+  end
+```
 
