@@ -52,4 +52,11 @@ The spec harness wants times to be formatted as Time objects (they will come fro
   end
 ```
 
+## Error Guide
+
+If you see an error that looks like this:
+
+<img width="936" alt="Screen Shot 2021-04-18 at 5 09 41 PM" src="https://user-images.githubusercontent.com/26797256/115163917-205e6700-a069-11eb-8209-80868f4b261c.png">
+
+
 
